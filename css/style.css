@@ -1,132 +1,304 @@
 /* =========================================================
    css/style.css – UTSEENDE
    CSS använder BARA klasser (BEM). Aldrig id, data-js-* eller taggnamn.
-   Reglerna får vara tomma enligt uppgiften.
    Block = komponent, block__element = del av den, --modifier = variant.
    ========================================================= */
 
+/* Typsnitt och textfärg för alla delar av sidan */
+.site-header,
+.about,
+.skills,
+.projects,
+.resume,
+.references,
+.contact,
+.thank-you,
+.site-footer {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
+    line-height: 1.5;
+}
+
+/* Innehållet blir inte för brett på stor skärm */
+.about,
+.skills,
+.projects,
+.resume,
+.references,
+.contact,
+.thank-you {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
 /* BLOCK: skip-link – hopplänken. Döljs tills man trycker Tab (WCAG 2.4.1 och 2.4.7) */
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 10px; top: 10px; outline: 3px solid #1565c0; }
+.skip-link:focus { left: 10px; top: 10px; outline: 3px solid #1565c0; background: #ffffff; padding: 8px; }
 
 /* BLOCK: site-header – sidhuvudet */
-.site-header { }
-.site-header__name { }
+.site-header {
+    background-color: #2b2d42;
+    color: #ffffff;
+    padding: 15px 20px;
+}
+.site-header__name {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+}
 
 /* BLOCK: main-nav – huvudmenyn */
 .main-nav { }
-.main-nav__toggle { }
-.main-nav__list { }
-.main-nav__item { }
-.main-nav__link { }
-.main-nav__link--active { }   /* MODIFIER: aktuell sida */
+.main-nav__toggle {
+    background-color: #ffffff;
+    color: #2b2d42;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.main-nav__list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+.main-nav__item {
+    display: inline-block;
+    margin-right: 15px;
+}
+.main-nav__link {
+    color: #ffffff;
+    text-decoration: none;
+}
+.main-nav__link:hover { text-decoration: underline; }
+.main-nav__link--active {          /* MODIFIER: aktuell sida */
+    font-weight: bold;
+    border-bottom: 2px solid #ef8354;
+}
 
 /* BLOCK: about – Om mig */
 .about { }
-.about__title { }
-.about__intro { }
-.about__figure { }
-.about__image { }
-.about__caption { }
-.about__section { }
-.about__subtitle { }
+.about__title { color: #2b2d42; }
+.about__intro { font-size: 18px; }
+.about__figure { margin: 20px 0; }
+.about__image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+.about__caption {
+    font-size: 14px;
+    color: #555555;
+}
+.about__section { margin-top: 30px; }
+.about__subtitle { color: #2b2d42; }
 .about__text { }
 .about__list { }
-.about__item { }
+.about__item { margin-bottom: 5px; }
 
 /* BLOCK: skills – Kompetenser */
 .skills { }
-.skills__title { }
+.skills__title { color: #2b2d42; }
 .skills__intro { }
-.skills__section { }
-.skills__subtitle { }
+.skills__section { margin-top: 30px; }
+.skills__subtitle { color: #2b2d42; }
 .skills__list { }
-.skills__item { }
+.skills__item { margin-bottom: 5px; }
 
 /* BLOCK: skills-table – tabellen över kompetenser */
-.skills-table { }
-.skills-table__caption { }
-.skills-table__heading { }
-.skills-table__cell { }
+.skills-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+.skills-table__caption {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.skills-table__heading {
+    background-color: #2b2d42;
+    color: #ffffff;
+    padding: 8px;
+    text-align: left;
+}
+.skills-table__cell {
+    border-bottom: 1px solid #cccccc;
+    padding: 8px;
+}
 
 /* BLOCK: projects – Projekt */
 .projects { }
-.projects__title { }
+.projects__title { color: #2b2d42; }
 .projects__intro { }
 
 /* BLOCK: project-card – ett projektkort */
-.project-card { }
-.project-card--featured { }   /* MODIFIER: utvalt projekt */
-.project-card__title { }
-.project-card__badge { }
-.project-card__image { }
+.project-card {
+    background-color: #f1f2f6;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.project-card--featured {          /* MODIFIER: utvalt projekt */
+    border: 3px solid #ef8354;
+}
+.project-card__title { margin-top: 0; }
+.project-card__badge {
+    display: inline-block;
+    background-color: #2b2d42;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+.project-card__image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
 .project-card__text { }
-.project-card__action { }
-.project-card__details { }
-.project-card__link { }
+.project-card__action {
+    background-color: #1565c0;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.project-card__details { margin-top: 10px; }
+.project-card__link { color: #1a4d8f; }
 
 /* BLOCK: resume – Utbildning och erfarenhet */
 .resume { }
-.resume__title { }
-.resume__section { }
-.resume__subtitle { }
+.resume__title { color: #2b2d42; }
+.resume__section { margin-top: 30px; }
+.resume__subtitle { color: #2b2d42; }
 
 /* BLOCK: timeline – en lista med händelser i tidsordning */
-.timeline { }
-.timeline__item { }
-.timeline__title { }
-.timeline__date { }
+.timeline {
+    list-style: none;
+    padding-left: 0;
+}
+.timeline__item {
+    border-left: 4px solid #ef8354;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+.timeline__title { margin: 0; }
+.timeline__date {
+    font-size: 14px;
+    color: #555555;
+}
 .timeline__text { }
 
 /* BLOCK: references – Referenser */
 .references { }
-.references__title { }
+.references__title { color: #2b2d42; }
 .references__intro { }
 
 /* BLOCK: reference-card – ett omdöme */
-.reference-card { }
-.reference-card__title { }
-.reference-card__quote { }
-.reference-card__author { }
+.reference-card {
+    background-color: #f1f2f6;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.reference-card__title { margin-top: 0; }
+.reference-card__quote { font-style: italic; }
+.reference-card__author {
+    font-weight: bold;
+    color: #555555;
+}
 
 /* BLOCK: contact – Kontakt */
 .contact { }
-.contact__title { }
+.contact__title { color: #2b2d42; }
 
 /* BLOCK: contact-links – kontaktlänkar */
 .contact-links { }
-.contact-links__title { }
+.contact-links__title { color: #2b2d42; }
 .contact-links__list { }
-.contact-links__item { }
-.contact-links__link { }
+.contact-links__item { margin-bottom: 5px; }
+.contact-links__link { color: #1a4d8f; }
 
 /* BLOCK: contact-form – kontaktformuläret */
-.contact-form { }
-.contact-form__title { }
-.contact-form__form { }
-.contact-form__field { }
-.contact-form__label { }
-.contact-form__input { }
-.contact-form__input--large { }   /* MODIFIER: högre textruta */
-.contact-form__fieldset { }
-.contact-form__legend { }
-.contact-form__option { }
-.contact-form__counter { }
-.contact-form__submit { }
+.contact-form { margin-top: 30px; }
+.contact-form__title { color: #2b2d42; }
+.contact-form__form { max-width: 500px; }
+.contact-form__field { margin-bottom: 15px; }
+.contact-form__label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.contact-form__input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #888888;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+.contact-form__input--large { min-height: 120px; }   /* MODIFIER: högre textruta */
+.contact-form__fieldset {
+    border: 1px solid #888888;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+.contact-form__legend { font-weight: bold; }
+.contact-form__option { margin-right: 10px; }
+.contact-form__counter {
+    font-size: 14px;
+    color: #555555;
+}
+.contact-form__submit {
+    background-color: #1565c0;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
 
 /* BLOCK: thank-you – svaret i tack.php */
 .thank-you { }
-.thank-you__title { }
+.thank-you__title { color: #2b2d42; }
 .thank-you__text { }
-.thank-you__link { }
+.thank-you__link { color: #1a4d8f; }
 
 /* BLOCK: site-footer – sidfoten */
-.site-footer { }
-.site-footer__address { }
-.site-footer__link { }
-.site-footer__action { }
+.site-footer {
+    background-color: #2b2d42;
+    color: #ffffff;
+    padding: 20px;
+    margin-top: 40px;
+}
+.site-footer__address { font-style: normal; }
+.site-footer__link { color: #ffffff; }
+.site-footer__action {
+    background-color: #ffffff;
+    color: #2b2d42;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
 .site-footer__status { }
-.site-footer__copyright { }
+.site-footer__copyright { font-size: 14px; }
+
+/* =========================================================
+   Synlig fokusram när man tabbar (WCAG 2.4.7)
+   ========================================================= */
+.main-nav__link:focus,
+.site-footer__link:focus,
+.contact-links__link:focus,
+.project-card__link:focus,
+.thank-you__link:focus,
+.main-nav__toggle:focus,
+.site-footer__action:focus,
+.project-card__action:focus,
+.contact-form__submit:focus,
+.contact-form__input:focus {
+    outline: 3px solid #ef8354;
+    outline-offset: 2px;
+}
 
 /* =========================================================
    Klickytor minst 24 x 24 px (WCAG 2.5.8 Target Size)
