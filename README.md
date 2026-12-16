@@ -1,6 +1,6 @@
 # Portfolio grupp 15 – Mr X
 
-En digital portfolio för den påhittade webbutvecklaren Mr X. Den är byggd med HTML, CSS, JavaScript-krokar och PHP, och lagren hålls isär enligt *separation of concerns*.
+En digital portfolio för den påhittade webbutvecklaren Mr X. Den är byggd med HTML, egen CSS, JavaScript och PHP, och lagren hålls isär enligt *separation of concerns*.
 
 Kurs: GIK32J, Högskolan Dalarna
 Gruppmedlemmar: Muhanad Mahad och Yusuf Omar
@@ -21,9 +21,19 @@ Gruppmedlemmar: Muhanad Mahad och Yusuf Omar
 | `referenser.html` | Två omdömen |
 | `kontakt.html` | Kontaktlänkar och ett formulär som skickas med POST |
 | `tack.php` | Tar emot formuläret med `$_POST` och skriver ut svaret med `htmlspecialchars()` |
-| `css/style.css` | Alla CSS-klasser, namngivna enligt BEM |
-| `js/script.js` | Beskriver JS-krokarna (`data-js-action`, `data-*` och `data-js-target`) |
+| `css/base.css` | Färger, typsnitt och regler för hela sidan |
+| `css/components.css` | Knappar, kort, tabell, tidslinje och formulär (BEM) |
+| `css/layout.css` | Sidhuvud, meny, hero, kolumner och sidfot (BEM). Laddas sist |
+| `js/script.js` | Menyn på mobilen, "Visa mer", kopiera e-post och teckenräknaren |
 | `images/` | `profil.jpg` och `projekt1.jpg` |
+| `fonts/` | Typsnittet Bricolage Grotesque och dess licens (SIL OFL 1.1) |
+
+## Så är CSS:en byggd
+
+- **BEM:** till exempel `project-card`, `project-card__title` och `project-card--featured`.
+- **Flexbox:** sidhuvudet, menyn, knapparna på startsidan, korten och sidfoten.
+- **Grid:** hero, kolumnerna (`split`) och rutnätet med kort (`card-grid`).
+- **Mobile First:** grundreglerna gäller mobilen. Brytpunkten är 768 px.
 
 ## Arbetsfördelning
 
@@ -31,14 +41,7 @@ Vi delade upp filerna mellan oss, och var och en har gjort sina commits från si
 
 | Person | GitHub-konto | Filer |
 |---|---|---|
-| Muhanad Mahad | Mohanad210 | `index.html`, `kompetenser.html`, `projekt.html`, `css/style.css`, bilderna |
-| Yusuf Omar | yusuf1477-commits | `utbildning.html`, `referenser.html`, `kontakt.html`, `tack.php`, `js/script.js` |
+| Muhanad Mahad | Mohanad210 | `css/base.css`, `css/layout.css`, `index.html`, `kompetenser.html`, `projekt.html`, `fonts/`, bilderna |
+| Yusuf Omar | yusuf1477-commits | `css/components.css`, `js/script.js`, `utbildning.html`, `referenser.html`, `kontakt.html`, `tack.php` |
 
 Arbetet planerades på en Scrum-tavla i GitHub Projects med kolumnerna Todo, In Progress och Done.
-
-## Tester
-
-- W3C-validering av alla sex HTML-sidor och av svaret från `tack.php`: inga fel.
-- Lighthouse, Accessibility och SEO, på alla sex sidor: 100/100.
-- Sökning efter `onclick` och `style=` i alla filer: 0 träffar.
-- Sidan går att använda med tangentbordet (Tab), och den går att förstå utan CSS.

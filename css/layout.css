@@ -1,0 +1,209 @@
+/* =========================================================
+   css/layout.css – SIDANS STOMME
+   Sidhuvud, meny, sidans innehållsyta, hero, kolumner och sidfot.
+   Mobile First: grundreglerna gäller mobilen. Media queries med
+   min-width lägger till det som behövs på större skärmar.
+
+   Filen laddas SIST i HTML. Meny-knappen har två klasser, button och
+   site-header__toggle. När två regler är lika starka vinner den som står
+   sist, och här ska site-header__toggle kunna gömma knappen på desktop.
+   ========================================================= */
+
+/* BLOCK: skip-link – hopplänken. Syns först när man trycker Tab */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+.skip-link:focus {
+    left: 10px;
+    top: 10px;
+    padding: var(--space-s) var(--space-m);
+    background-color: var(--color-white);
+    z-index: 1;
+}
+
+/* Innehållet blir högst 1120 px brett och centreras.
+   Samma regel för hela sidan gör att allt får samma vänsterkant.
+   Den mörka bakgrunden ligger på elementet utanför och går ända ut. */
+.site-header__inner,
+.hero__inner,
+.page,
+.site-footer__inner {
+    max-width: 70rem;
+    margin: 0 auto;
+}
+
+/* BLOCK: site-header – sidhuvudet
+   FLEXBOX: namnet och menyn ligger på en rad, i en riktning. */
+.site-header {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;             /* menyn får hoppa ner om den inte får plats */
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-m) 1.25rem;
+}
+.site-header__name {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* BLOCK: main-nav – huvudmenyn
+   På mobilen tar menyn hela bredden. Då hamnar den på en egen rad
+   under namnet och Meny-knappen. */
+.main-nav { width: 100%; }
+.main-nav__list {
+    display: flex;
+    flex-direction: column;      /* mobil: länkarna under varandra */
+    margin: var(--space-s) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.main-nav__list--closed { display: none; }   /* MODIFIER: stängd mobilmeny */
+.main-nav__link {
+    display: block;
+    padding: var(--space-s) 0;
+    color: var(--color-white);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s;
+}
+.main-nav__link:hover { border-bottom-color: var(--color-white); }
+.main-nav__link--active {                    /* MODIFIER: sidan man är på */
+    font-weight: 700;
+    border-bottom-color: var(--color-accent);
+}
+
+/* BLOCK: page – innehållsytan. Samma block används på alla sidor */
+.page {
+    padding: var(--space-l) 1.25rem var(--space-xl);
+}
+.page__title { margin-bottom: 1.5rem; }
+.page__intro {
+    max-width: 40rem;
+    margin-bottom: var(--space-l);
+    font-size: 1.1875rem;
+}
+
+/* BLOCK: hero – det första man ser på startsidan
+   GRID: på stor skärm två kolumner, text och bild. */
+.hero {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+.hero__inner {
+    display: grid;
+    gap: var(--space-l);
+    padding: var(--space-l) 1.25rem;
+}
+.hero__title { color: var(--color-white); }
+.hero__intro { font-size: 1.25rem; }
+.hero__actions {                 /* FLEXBOX: knappar på rad, bryts om det är trångt */
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin: 0;
+}
+.hero__figure { margin: 0; }
+.hero__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;           /* fyll ytan och beskär, i stället för att dra ut bilden */
+    object-position: center 65%;
+    border-radius: 4px;
+}
+.hero__caption {
+    margin-top: var(--space-s);
+    font-size: 0.9375rem;
+}
+
+/* BLOCK: split – två delar som ligger bredvid varandra på stor skärm (GRID) */
+.split {
+    display: grid;
+    gap: var(--space-l);
+}
+
+/* BLOCK: card-grid – rutnätet för projekt och omdömen (GRID) */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;  /* mobil: en kolumn */
+    gap: 1.5rem;
+}
+
+/* BLOCK: site-footer – sidfoten (FLEXBOX) */
+.site-footer {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+.site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-m);
+    padding: var(--space-l) 1.25rem;
+}
+.site-footer__address { font-style: normal; }
+.site-footer__link {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: var(--color-white);
+}
+.site-footer__status,
+.site-footer__copyright { margin: 0; }
+.site-footer__status:empty { display: none; }
+
+/* På mörk bakgrund syns inte den blå fokusramen, därför är den orange här */
+.site-header :focus-visible,
+.hero :focus-visible,
+.site-footer :focus-visible {
+    outline-color: var(--color-accent);
+}
+
+/* =========================================================
+   Surfplatta och uppåt: 768 px
+   ========================================================= */
+@media (min-width: 768px) {
+    .site-header__inner { padding: var(--space-m) var(--space-l); }
+
+    /* Hela menyn får plats, så Meny-knappen behövs inte */
+    .site-header__toggle { display: none; }
+    .main-nav { width: auto; }
+    .main-nav__list,
+    .main-nav__list--closed {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+        margin: 0;
+    }
+
+    .page { padding: var(--space-xl) var(--space-l); }
+
+    .hero__inner {
+        grid-template-columns: 3fr 2fr;
+        align-items: center;
+        gap: var(--space-xl);
+        padding: var(--space-l);
+    }
+    .hero__image { aspect-ratio: 4 / 5; }
+
+    .split {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xl);
+    }
+    .split--wide-first { grid-template-columns: 2fr 1fr; }   /* MODIFIER: bredare första kolumn */
+
+    .card-grid { grid-template-columns: 1fr 1fr; }
+
+    .site-footer__inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: var(--space-l);
+    }
+}

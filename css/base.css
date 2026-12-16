@@ -1,0 +1,79 @@
+/* =========================================================
+   css/base.css – GRUNDEN
+   Färger, typsnitt och regler som gäller alla sidor.
+   Här får taggnamn (body, h1, img) användas. Allt annat är BEM.
+   ========================================================= */
+
+/* Typsnittet ligger i vår egen mapp, så att sidan inte är beroende av Google */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;          /* visa texten direkt, byt typsnitt när det laddats */
+}
+
+/* Custom properties: ändra en färg här, så ändras den på hela sidan */
+:root {
+    --color-dark: #2b2d42;       /* sidhuvud, rubriker, knappar */
+    --color-accent: #ef8354;     /* detaljer, aldrig text på vit bakgrund */
+    --color-light: #f1f2f6;      /* bakgrund på kort */
+    --color-text: #222222;
+    --color-muted: #555555;      /* datum och bildtexter */
+    --color-link: #1a4d8f;
+    --color-white: #ffffff;
+
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+}
+
+/* Padding och border räknas in i bredden. Då blir inget bredare än vi tänkt oss. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-white);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 var(--space-m);
+    line-height: 1.15;
+    color: var(--color-dark);
+}
+
+/* clamp(minst, önskad, störst): rubriken växer med skärmen, men inom gränser */
+h1 { font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4rem); }
+h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 var(--space-m); }
+
+a { color: var(--color-link); }
+
+img {
+    display: block;
+    max-width: 100%;             /* bilden blir aldrig bredare än sin yta */
+    height: auto;
+}
+
+/* Tydlig ram när man går runt med Tab-tangenten */
+:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
+}
+
+/* Den som har stängt av rörelser i datorn slipper våra övergångar */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
