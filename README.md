@@ -7,7 +7,7 @@ Gruppmedlemmar: Muhanad Mahad och Yusuf Omar
 
 ## Länkar
 
-- Portfolion på kursens webbserver: https://h26muhmo-php.edudev.du.se/portfolio-grupp-15/index.html
+- Portfolion på kursens webbserver: https://h26muhmo-php.edudev.du.se/portfolio-css/index.html
 - GitHub-repot: https://github.com/Mohanad210/portfolio-grupp-15
 
 ## Sidor och filer
